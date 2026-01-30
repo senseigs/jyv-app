@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descarga Oficial | JYV AJUSTADORES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="card">
+            <div class="enterprise-header">
+                <img src="https://huggingface.co/datasets/darkred06/logosjuarez/resolve/main/imagen_circular_recortada.png?download=true" alt="JYV Logo" class="mini-logo">
+                <span class="v-badge">v159 STABLE</span>
+            </div>
+
+            <section class="hero-content">
+                <div class="app-icon-container">
+                    <img src="https://huggingface.co/datasets/darkred06/logosjuarez/resolve/main/logo%20app.png?download=true" alt="App Icon" class="app-main-icon">
+                </div>
+
+                <h1>JYV <span class="highlight">AJUSTE</span></h1>
+                <p class="main-desc">Gestión de siniestros y reportes en tiempo real para el equipo de <strong>JYV AJUSTADORES</strong>.</p>
+                
+                <div class="specs-grid">
+                    <div class="spec-item"><small>PESO</small><strong>58.9 MB</strong></div>
+                    <div class="spec-item"><small>SISTEMA</small><strong>Android 13+</strong></div>
+                    <div class="spec-item"><small>FORMATO</small><strong>APK</strong></div>
+                </div>
+
+                <div class="changelog-box">
+                    <h4>NOTAS DE VERSIÓN</h4>
+                    <ul>
+                        <li>🌐 Conexion estable con la base de datos privada JYV.</li>
+                        <li>🔒 Proteccion avanzada.</li>
+                        <li>⚡ Optimizacion mejorada.</li>
+                        <li>📄 Visualizacion de documentos mejorada.</li>
+                        <li>🛠️ Se corrigio la compatibilidad.</li>
+                    </ul>
+                </div>
+
+                <button onclick="intentarDescarga()" class="btn-main">
+                    <span class="btn-text">Descargar</span>
+                </button>
+            </section>
+
+            <footer class="card-footer">
+                <p>© 2026 JYV AJUSTADORES. Todos los derechos reservados.</p>
+            </footer>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-card">
+            
+            <div id="view-loading" class="modal-view">
+                <div class="custom-spinner"></div>
+                <h2>Conectando al servidor...</h2>
+                <p>Espere un momento, estamos verificando actualizaciones.</p>
+                <div class="progress-container"><div class="progress-bar"></div></div>
+            </div>
+
+            <div id="view-success" class="modal-view hidden">
+                <div class="icon-circle success">✓</div>
+                <h2>Descarga Exitosa</h2>
+                <p>El instalador se ha descargado correctamente.</p>
+                <button onclick="cerrarModal()" class="btn-action">Entendido</button>
+            </div>
+
+            <div id="view-error" class="modal-view hidden">
+                <div class="icon-circle error">!</div>
+                <h2>Enlace en Mantenimiento</h2>
+                <p>Lo sentimos, el servidor de descarga no responde. Intente más tarde.</p>
+                <button onclick="cerrarModal()" class="btn-action error-btn">Cerrar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function intentarDescarga() {
+            const modal = document.getElementById('modal-overlay');
+            const vLoading = document.getElementById('view-loading');
+            const vSuccess = document.getElementById('view-success');
+            const vError = document.getElementById('view-error');
+
+            // --- CONFIGURACIÓN ---
+            const urlDescarga = "https://huggingface.co/datasets/darkred06/logosjuarez/resolve/main/jyv-app-v159.apk?download=true"; // Pon aquí tu link real
+            // ---------------------
+
+            modal.classList.remove('hidden');
+
+            // Simulación de respuesta del servidor
+            setTimeout(() => {
+                // Si el link es un placeholder o está vacío, muestra mantenimiento
+                if (urlDescarga === "" || urlDescarga === "TU_ARCHIVO_REAL.msi") {
+                    vLoading.classList.add('hidden');
+                    vError.classList.remove('hidden');
+                } else {
+                    // Si el link es real, intenta descargar y muestra éxito
+                    const link = document.createElement('a');
+                    link.href = urlDescarga;
+                    link.download = 'Instalador_JYV.msi';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    vLoading.classList.add('hidden');
+                    vSuccess.classList.remove('hidden');
+                }
+            }, 4000); // 4 segundos de carga "chingona"
+        }
+
+        function cerrarModal() {
+            location.reload(); // Reinicia la página para limpiar estados
+        }
+    </script>
+</body>
+</html>
